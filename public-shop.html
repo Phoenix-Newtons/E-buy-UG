@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=public-shop-updated.html">
+  <title>Mukisa Electronics - E-Buy Uganda</title>
+  <script>
+    window.location.replace('public-shop-updated.html');
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>console.warn = function() {};</script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-green-600 text-white py-4 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-store text-3xl"></i>
+        <h1 class="text-2xl font-bold">E-Buy Uganda</h1>
+      </div>
+      <a href="buyer-dashboard.html" class="hover:underline">← Back to Browse</a>
+    </div>
+  </nav>
+
+  <!-- Shop Header -->
+  <div class="bg-white border-b">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="flex flex-col md:flex-row gap-6 items-start">
+        <div class="w-28 h-28 bg-green-100 rounded-3xl flex items-center justify-center text-6xl">📱</div>
+        <div class="flex-1">
+          <div class="flex items-center gap-3">
+            <h1 class="text-4xl font-bold">Mukisa Electronics</h1>
+            <span class="bg-green-100 text-green-700 text-sm px-4 py-1 rounded-full">Permanent Trader</span>
+          </div>
+          <p class="text-gray-600 mt-1">Kampala - Kisaasi</p>
+        </div>
+        <button onclick="contactTrader()" class="bg-green-600 text-white px-8 py-4 rounded-3xl flex items-center gap-3 hover:bg-green-700">
+          <i class="fa-brands fa-whatsapp text-2xl"></i> Chat on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 py-10">
+    <!-- Improved Search -->
+    <div class="max-w-xl mx-auto mb-8">
+      <input type="text" id="shopSearch" 
+             onkeyup="performShopSearch()"
+             class="w-full px-6 py-4 rounded-3xl border border-gray-300 focus:outline-none focus:border-green-500 text-lg"
+             placeholder="Search products in this shop...">
+    </div>
+
+    <h2 class="text-2xl font-semibold mb-6">All Listings (24)</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="shopProducts"></div>
+  </div>
+
+  <script>
+    let allShopProducts = [
+      { title: "iPhone 13 - 128GB", price: "1,200,000", image: "📱", status: "Excellent Condition" },
+      { title: "Samsung Galaxy A54", price: "850,000", image: "📱", status: "Like New" },
+      { title: "Wireless Earbuds", price: "85,000", image: "🎧", status: "Original" },
+      { title: "Power Bank 20,000mAh", price: "95,000", image: "🔋", status: "Fast Charging" },
+      { title: "iPhone Charger", price: "25,000", image: "🔌", status: "Original" }
+    ];
+
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = "bg-white rounded-3xl shadow hover:shadow-xl transition overflow-hidden cursor-pointer";
+      card.innerHTML = `
+        <div class="h-52 bg-gray-100 flex items-center justify-center text-7xl border-b">${product.image}</div>
+        <div class="p-5">
+          <h3 class="font-semibold text-lg">${product.title}</h3>
+          <p class="text-green-600 font-bold text-2xl mt-2">UGX ${product.price}</p>
+          <p class="text-sm text-gray-500 mt-1">${product.status}</p>
+          <button onclick="contactTrader(); event.stopImmediatePropagation()" 
+                  class="mt-5 w-full bg-green-600 text-white py-3 rounded-2xl hover:bg-green-700">
+            Contact Seller
+          </button>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderShopProducts(products) {
+      const container = document.getElementById('shopProducts');
+      container.innerHTML = '';
+      products.forEach(p => container.appendChild(createProductCard(p)));
+    }
+
+    function performShopSearch() {
+      const query = document.getElementById('shopSearch').value.toLowerCase().trim();
+      if (!query) {
+        renderShopProducts(allShopProducts);
+        return;
+      }
+      const filtered = allShopProducts.filter(p => 
+        p.title.toLowerCase().includes(query) || 
+        p.status.toLowerCase().includes(query)
+      );
+      renderShopProducts(filtered);
+    }
+
+    function contactTrader() {
+      alert("✅ Opening WhatsApp to Mukisa Electronics (+256 700 123 456)");
+    }
+
+    window.onload = () => renderShopProducts(allShopProducts);
+  </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - E-Buy Uganda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>console.warn = function() {};</script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen text-gray-800">
+  <nav class="bg-green-600 text-white py-4 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center gap-4">
+      <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+        <i class="fa-solid fa-store text-2xl md:text-3xl"></i>
+        <span class="text-xl md:text-2xl font-bold">E-Buy Uganda</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="buyer-messages.html" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 transition">
+          <i class="fa-regular fa-message"></i>
+          Messages
+        </a>
+        <a href="buyer-dashboard.html" class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span class="hidden sm:inline">Dashboard</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-black">My Orders</h1>
+        <p class="text-gray-500 mt-1">Track purchases, delivery progress, payments, and seller conversations.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-sm">
+        <div class="bg-white border border-gray-100 rounded-2xl px-4 py-3 shadow-sm">
+          <p class="text-gray-400">Active</p>
+          <p id="activeCount" class="text-xl font-black text-green-600">0</p>
+        </div>
+        <div class="bg-white border border-gray-100 rounded-2xl px-4 py-3 shadow-sm">
+          <p class="text-gray-400">Pending</p>
+          <p id="pendingCount" class="text-xl font-black text-amber-600">0</p>
+        </div>
+        <div class="bg-white border border-gray-100 rounded-2xl px-4 py-3 shadow-sm">
+          <p class="text-gray-400">Spent</p>
+          <p id="spentTotal" class="text-xl font-black text-gray-900">UGX 0</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-5">
+      <section class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-gray-100 grid grid-cols-1 md:grid-cols-[1fr_180px] gap-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input id="orderSearch" type="search" placeholder="Search order, seller, or product"
+                   class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500">
+          </div>
+          <select id="statusFilter" class="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500">
+            <option value="all">All statuses</option>
+            <option value="processing">Processing</option>
+            <option value="delivery">Delivery</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="flex overflow-x-auto border-b border-gray-100 px-2">
+          <button data-tab="all" class="order-tab px-4 py-4 text-sm font-bold border-b-2 border-green-600 text-green-600 whitespace-nowrap">All Orders</button>
+          <button data-tab="processing" class="order-tab px-4 py-4 text-sm font-bold border-b-2 border-transparent text-gray-500 whitespace-nowrap">Processing</button>
+          <button data-tab="delivery" class="order-tab px-4 py-4 text-sm font-bold border-b-2 border-transparent text-gray-500 whitespace-nowrap">Delivery</button>
+          <button data-tab="completed" class="order-tab px-4 py-4 text-sm font-bold border-b-2 border-transparent text-gray-500 whitespace-nowrap">Completed</button>
+        </div>
+
+        <div id="ordersList" class="divide-y divide-gray-100"></div>
+        <div id="emptyOrders" class="hidden p-12 text-center">
+          <i class="fa-solid fa-bag-shopping text-6xl text-gray-200"></i>
+          <h2 class="mt-4 text-xl font-bold">No orders found</h2>
+          <p class="mt-2 text-gray-500">Try another filter or search term.</p>
+        </div>
+      </section>
+
+      <aside class="bg-white rounded-2xl border border-gray-100 shadow-sm h-fit lg:sticky lg:top-24 overflow-hidden">
+        <div class="p-5 border-b border-gray-100">
+          <p class="text-sm text-gray-400">Selected Order</p>
+          <h2 id="detailTitle" class="text-xl font-black mt-1">Select an order</h2>
+          <p id="detailOrderId" class="text-sm text-gray-500 mt-1">Order details will appear here.</p>
+        </div>
+        <div class="p-5 space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold">Progress</h3>
+              <span id="detailStatus" class="text-xs font-bold px-3 py-1 rounded-full bg-gray-100 text-gray-600">Status</span>
+            </div>
+            <div id="timeline" class="space-y-3"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="bg-gray-50 rounded-2xl p-4">
+              <p class="text-gray-400">Payment</p>
+              <p id="detailPayment" class="font-bold mt-1">-</p>
+            </div>
+            <div class="bg-gray-50 rounded-2xl p-4">
+              <p class="text-gray-400">Delivery</p>
+              <p id="detailDelivery" class="font-bold mt-1">-</p>
+            </div>
+          </div>
+          <div class="bg-green-50 border border-green-100 rounded-2xl p-4">
+            <p class="text-sm text-green-700 font-bold">Seller</p>
+            <p id="detailSeller" class="text-gray-900 font-black mt-1">-</p>
+            <p id="detailSellerPhone" class="text-sm text-gray-500 mt-1">-</p>
+          </div>
+          <div class="grid grid-cols-1 gap-3">
+            <a id="whatsappButton" href="#" target="_blank" rel="noopener"
+               class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-2xl flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp"></i>
+              Message Seller
+            </a>
+            <button id="reorderButton" class="border border-gray-200 hover:bg-gray-50 text-gray-700 font-bold py-3 rounded-2xl transition">
+              Reorder Item
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const orders = [
+      { id: 'EB-78494', title: 'Samsung Galaxy A54', price: 850000, status: 'delivery', statusLabel: 'Out for delivery', date: 'June 28, 2026', seller: 'Mukisa Electronics', sellerPhone: '256700123456', payment: 'MTN Mobile Money', delivery: 'Ntinda, Kampala', icon: 'fa-mobile-screen-button', steps: ['Order placed', 'Payment confirmed', 'Seller packed item', 'Out for delivery'] },
+      { id: 'EB-78492', title: 'iPhone 13 - 128GB', price: 1200000, status: 'completed', statusLabel: 'Completed', date: 'June 05, 2026', seller: 'Mukisa Electronics', sellerPhone: '256700123456', payment: 'Airtel Money', delivery: 'Self pickup', icon: 'fa-mobile-screen-button', steps: ['Order placed', 'Payment confirmed', 'Item collected', 'Completed'] },
+      { id: 'EB-78491', title: 'Fresh Tomatoes 50kg', price: 120000, status: 'processing', statusLabel: 'Seller confirming', date: 'June 06, 2026', seller: 'Mama Sarah Sales', sellerPhone: '256777987654', payment: 'Cash on delivery', delivery: 'Kireka market pickup', icon: 'fa-seedling', steps: ['Order placed', 'Waiting for seller confirmation'] },
+      { id: 'EB-78490', title: 'Wooden Dining Table', price: 450000, status: 'completed', statusLabel: 'Completed', date: 'June 02, 2026', seller: 'Gulu Furniture', sellerPhone: '256755120090', payment: 'MTN Mobile Money', delivery: 'Gulu town delivery', icon: 'fa-couch', steps: ['Order placed', 'Payment confirmed', 'Delivered', 'Completed'] }
+    ];
+
+    let activeTab = 'all';
+    let selectedOrderId = orders[0].id;
+
+    function formatPrice(value) {
+      return `UGX ${Number(value || 0).toLocaleString()}`;
+    }
+
+    function statusClasses(status) {
+      if (status === 'completed') return 'bg-green-100 text-green-700';
+      if (status === 'delivery') return 'bg-blue-100 text-blue-700';
+      if (status === 'cancelled') return 'bg-red-100 text-red-700';
+      return 'bg-amber-100 text-amber-700';
+    }
+
+    function filteredOrders() {
+      const search = document.getElementById('orderSearch').value.toLowerCase().trim();
+      const status = document.getElementById('statusFilter').value;
+      return orders.filter(order => {
+        const tabMatch = activeTab === 'all' || order.status === activeTab;
+        const statusMatch = status === 'all' || order.status === status;
+        const textMatch = !search || [order.id, order.title, order.seller, order.statusLabel].join(' ').toLowerCase().includes(search);
+        return tabMatch && statusMatch && textMatch;
+      });
+    }
+
+    function renderSummary() {
+      document.getElementById('activeCount').textContent = orders.filter(order => ['processing', 'delivery'].includes(order.status)).length;
+      document.getElementById('pendingCount').textContent = orders.filter(order => order.status === 'processing').length;
+      document.getElementById('spentTotal').textContent = formatPrice(
+        orders.filter(order => order.status === 'completed').reduce((sum, order) => sum + order.price, 0)
+      );
+    }
+
+    function renderOrders() {
+      const list = document.getElementById('ordersList');
+      const empty = document.getElementById('emptyOrders');
+      const visible = filteredOrders();
+      list.innerHTML = '';
+      empty.classList.toggle('hidden', visible.length > 0);
+      if (!visible.length) return;
+
+      visible.forEach(order => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `w-full text-left p-4 md:p-5 hover:bg-gray-50 transition ${order.id === selectedOrderId ? 'bg-green-50' : 'bg-white'}`;
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gray-100 text-green-600 flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid ${order.icon} text-2xl"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-col md:flex-row md:items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="font-black text-lg truncate">${order.title}</h3>
+                  <p class="text-sm text-gray-500">${order.id} - ${order.date}</p>
+                  <p class="text-sm text-gray-600 mt-1">Seller: ${order.seller}</p>
+                </div>
+                <div class="md:text-right">
+                  <p class="font-black text-green-600">${formatPrice(order.price)}</p>
+                  <span class="inline-flex mt-2 text-xs font-bold px-3 py-1 rounded-full ${statusClasses(order.status)}">${order.statusLabel}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          selectedOrderId = order.id;
+          renderOrders();
+          renderDetails();
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function renderDetails() {
+      const order = orders.find(item => item.id === selectedOrderId) || orders[0];
+      document.getElementById('detailTitle').textContent = order.title;
+      document.getElementById('detailOrderId').textContent = `${order.id} - ${order.date}`;
+      document.getElementById('detailStatus').textContent = order.statusLabel;
+      document.getElementById('detailStatus').className = `text-xs font-bold px-3 py-1 rounded-full ${statusClasses(order.status)}`;
+      document.getElementById('detailPayment').textContent = order.payment;
+      document.getElementById('detailDelivery').textContent = order.delivery;
+      document.getElementById('detailSeller').textContent = order.seller;
+      document.getElementById('detailSellerPhone').textContent = `+${order.sellerPhone}`;
+      document.getElementById('whatsappButton').href = `https://wa.me/${order.sellerPhone}?text=${encodeURIComponent(`Hello, I am following up on order ${order.id} for ${order.title}.`)}`;
+      document.getElementById('timeline').innerHTML = order.steps.map((step, index) => `
+        <div class="flex gap-3">
+          <div class="w-7 h-7 rounded-full ${index === order.steps.length - 1 ? 'bg-green-600 text-white' : 'bg-green-100 text-green-700'} flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid ${index === order.steps.length - 1 ? 'fa-check' : 'fa-circle'} text-[10px]"></i>
+          </div>
+          <div>
+            <p class="font-bold text-sm">${step}</p>
+            <p class="text-xs text-gray-400">${index === order.steps.length - 1 ? 'Current status' : 'Completed'}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setActiveTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.order-tab').forEach(button => {
+        const active = button.dataset.tab === tab;
+        button.classList.toggle('border-green-600', active);
+        button.classList.toggle('text-green-600', active);
+        button.classList.toggle('border-transparent', !active);
+        button.classList.toggle('text-gray-500', !active);
+      });
+      renderOrders();
+    }
+
+    document.querySelectorAll('.order-tab').forEach(button => {
+      button.addEventListener('click', () => setActiveTab(button.dataset.tab));
+    });
+    document.getElementById('orderSearch').addEventListener('input', renderOrders);
+    document.getElementById('statusFilter').addEventListener('change', renderOrders);
+    document.getElementById('reorderButton').addEventListener('click', () => {
+      const order = orders.find(item => item.id === selectedOrderId);
+      alert(`Added ${order.title} to checkout again.`);
+    });
+
+    renderSummary();
+    renderOrders();
+    renderDetails();
+  </script>
+</body>
+</html>

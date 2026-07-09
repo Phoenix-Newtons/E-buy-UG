@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login or Sign Up - E-Buy Uganda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans min-h-screen text-gray-800">
+
+  <nav class="bg-green-600 text-white py-4 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center gap-4">
+      <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+        <i class="fa-solid fa-store text-2xl md:text-3xl"></i>
+        <span class="text-xl md:text-2xl font-bold">E-Buy Uganda</span>
+      </a>
+      <a href="index.html" class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 transition">
+        <i class="fa-solid fa-house"></i>
+        <span class="hidden sm:inline">Home</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_460px] gap-8 lg:gap-12 items-center">
+      <section class="hidden lg:block">
+        <div class="space-y-6">
+          <div>
+            <p class="text-green-700 font-bold mb-2">Secure marketplace access</p>
+            <h1 class="text-4xl font-black leading-tight">Buy and sell across Uganda with one account.</h1>
+            <p class="mt-4 text-gray-600 text-lg leading-relaxed">
+              Use email and password, or sign in quickly with an Africa's Talking phone OTP. Your account role helps E-Buy send you to the right dashboard.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+              <i class="fa-solid fa-bag-shopping text-green-600 text-2xl"></i>
+              <p class="mt-3 font-bold">Buyers</p>
+              <p class="text-sm text-gray-500 mt-1">Browse, message, and order.</p>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+              <i class="fa-solid fa-store text-green-600 text-2xl"></i>
+              <p class="mt-3 font-bold">Traders</p>
+              <p class="text-sm text-gray-500 mt-1">Run a permanent shop.</p>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+              <i class="fa-solid fa-tag text-green-600 text-2xl"></i>
+              <p class="mt-3 font-bold">Temporary Sellers</p>
+              <p class="text-sm text-gray-500 mt-1">List occasional items.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-xl border border-gray-100 p-5 md:p-7">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-user-lock text-2xl"></i>
+          </div>
+          <h2 id="formTitle" class="text-2xl md:text-3xl font-black">Welcome back</h2>
+          <p id="formSubtitle" class="text-gray-500 mt-2">Login to continue shopping or selling.</p>
+        </div>
+
+        <div class="grid grid-cols-2 bg-gray-100 rounded-2xl p-1 mb-4">
+          <button id="loginModeBtn" type="button" class="py-3 rounded-xl font-bold transition bg-green-600 text-white">Login</button>
+          <button id="signupModeBtn" type="button" class="py-3 rounded-xl font-bold transition text-gray-600">Sign Up</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-5">
+          <button id="emailMethodBtn" type="button" class="border border-green-600 bg-green-50 text-green-700 rounded-xl py-3 font-bold flex items-center justify-center gap-2">
+            <i class="fa-solid fa-envelope"></i>
+            Email
+          </button>
+          <button id="phoneMethodBtn" type="button" class="border border-gray-200 text-gray-600 rounded-xl py-3 font-bold flex items-center justify-center gap-2 hover:bg-gray-50">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            Phone
+          </button>
+        </div>
+
+        <div id="statusBox" class="hidden mb-5 rounded-2xl border px-4 py-3 text-sm"></div>
+
+        <form id="authForm" class="space-y-4">
+          <div id="nameField" class="hidden">
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name or Shop Name</label>
+            <input id="fullName" type="text" autocomplete="name"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500"
+                   placeholder="John Mukisa or Mukisa Electronics">
+          </div>
+
+          <div id="roleField" class="hidden">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Account Type</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <label class="border border-green-500 bg-green-50 rounded-2xl p-3 cursor-pointer">
+                <input type="radio" name="role" value="buyer" checked class="accent-green-600">
+                <span class="ml-2 font-semibold">Buyer</span>
+              </label>
+              <label class="border border-gray-200 rounded-2xl p-3 cursor-pointer hover:border-green-400">
+                <input type="radio" name="role" value="trader" class="accent-green-600">
+                <span class="ml-2 font-semibold">Trader</span>
+              </label>
+              <label class="border border-gray-200 rounded-2xl p-3 cursor-pointer hover:border-green-400">
+                <input type="radio" name="role" value="temporary" class="accent-green-600">
+                <span class="ml-2 font-semibold">Temp</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="emailFields" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+              <input id="email" type="email" autocomplete="email"
+                     class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500"
+                     placeholder="you@example.com">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+              <div class="relative">
+                <input id="password" type="password" autocomplete="current-password"
+                       class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500"
+                       placeholder="At least 6 characters">
+                <button id="togglePassword" type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="phoneFields" class="hidden space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number</label>
+              <div class="flex gap-2">
+                <select id="countryCode" class="px-3 py-3 border border-gray-300 rounded-2xl bg-gray-50">
+                  <option value="+256">+256</option>
+                </select>
+                <input id="phone" type="tel" autocomplete="tel"
+                       class="flex-1 px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500"
+                       placeholder="700 123 456">
+              </div>
+              <p class="mt-2 text-xs text-gray-500">A real SMS will be sent through Africa's Talking after the Edge Function secrets are configured.</p>
+            </div>
+            <div id="otpField" class="hidden">
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Verification Code</label>
+              <input id="otpCode" type="text" inputmode="numeric" maxlength="6"
+                     class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500"
+                     placeholder="Enter 6-digit OTP">
+              <div class="mt-3 flex items-center justify-between gap-3 text-sm">
+                <span id="resendHint" class="text-gray-500">You can request a new code soon.</span>
+                <button id="resendOtpBtn" type="button" class="font-bold text-green-700 hover:underline disabled:text-gray-400 disabled:no-underline" disabled>
+                  Resend code
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button id="primaryBtn" type="submit"
+                  class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-2xl transition">
+            Login with Email
+          </button>
+
+          <button id="resetPasswordBtn" type="button" class="w-full hidden text-green-700 font-bold py-2 hover:underline">
+            Send password reset email
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://nzsbvtepxuqheebdwtei.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im56c2J2dGVweHVxaGVlYmR3dGVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExMjc2NzgsImV4cCI6MjA5NjcwMzY3OH0.WZ5_6yX_pmHpO4DU4rtQpKgFXCSZrhVSi6CzaEYTWus';
+    const SEND_OTP_URL = `${SUPABASE_URL}/functions/v1/send-otp`;
+    const VERIFY_OTP_URL = `${SUPABASE_URL}/functions/v1/verify-otp`;
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let mode = 'login';
+    let method = 'email';
+    let otpSent = false;
+    let resendTimer = null;
+    let resendSeconds = 0;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'signup') mode = 'signup';
+    if (params.get('method') === 'phone') method = 'phone';
+
+    const roleParam = params.get('role');
+
+    const els = {
+      formTitle: document.getElementById('formTitle'),
+      formSubtitle: document.getElementById('formSubtitle'),
+      loginModeBtn: document.getElementById('loginModeBtn'),
+      signupModeBtn: document.getElementById('signupModeBtn'),
+      emailMethodBtn: document.getElementById('emailMethodBtn'),
+      phoneMethodBtn: document.getElementById('phoneMethodBtn'),
+      statusBox: document.getElementById('statusBox'),
+      authForm: document.getElementById('authForm'),
+      nameField: document.getElementById('nameField'),
+      roleField: document.getElementById('roleField'),
+      emailFields: document.getElementById('emailFields'),
+      phoneFields: document.getElementById('phoneFields'),
+      otpField: document.getElementById('otpField'),
+      email: document.getElementById('email'),
+      password: document.getElementById('password'),
+      fullName: document.getElementById('fullName'),
+      countryCode: document.getElementById('countryCode'),
+      phone: document.getElementById('phone'),
+      otpCode: document.getElementById('otpCode'),
+      primaryBtn: document.getElementById('primaryBtn'),
+      resetPasswordBtn: document.getElementById('resetPasswordBtn'),
+      togglePassword: document.getElementById('togglePassword'),
+      resendHint: document.getElementById('resendHint'),
+      resendOtpBtn: document.getElementById('resendOtpBtn')
+    };
+
+    function selectedRole() {
+      return document.querySelector('input[name="role"]:checked')?.value || 'buyer';
+    }
+
+    function redirectForRole(role) {
+      if (role === 'trader') return 'trader-dashboard.html';
+      if (role === 'temporary') return 'temporary-trader-dashboard.html';
+      return 'buyer-dashboard.html';
+    }
+
+    function normalizePhone() {
+      const digits = els.phone.value.replace(/\D/g, '').replace(/^0/, '');
+      return `${els.countryCode.value}${digits}`;
+    }
+
+    function startResendCooldown(seconds = 60) {
+      clearInterval(resendTimer);
+      resendSeconds = seconds;
+      els.resendOtpBtn.disabled = true;
+      els.resendHint.textContent = `You can resend in ${resendSeconds}s.`;
+
+      resendTimer = setInterval(() => {
+        resendSeconds -= 1;
+        if (resendSeconds <= 0) {
+          clearInterval(resendTimer);
+          els.resendOtpBtn.disabled = false;
+          els.resendHint.textContent = 'Did not receive the SMS?';
+          return;
+        }
+        els.resendHint.textContent = `You can resend in ${resendSeconds}s.`;
+      }, 1000);
+    }
+
+    function showStatus(message, type = 'info') {
+      const color = type === 'error'
+        ? 'bg-red-50 border-red-200 text-red-700'
+        : type === 'success'
+          ? 'bg-green-50 border-green-200 text-green-700'
+          : 'bg-blue-50 border-blue-200 text-blue-700';
+      els.statusBox.className = `mb-5 rounded-2xl border px-4 py-3 text-sm ${color}`;
+      els.statusBox.textContent = message || 'Something went wrong. Please try again.';
+      els.statusBox.classList.remove('hidden');
+    }
+
+    function readableAuthError(error, fallback = 'Authentication failed. Please try again.') {
+      if (!error) return fallback;
+      if (typeof error === 'string') return error;
+      if (error.message) return error.message;
+      if (error.error_description) return error.error_description;
+      if (error.error) return typeof error.error === 'string' ? error.error : readableAuthError(error.error, fallback);
+      if (error.status === 400) return 'Please check your email and password, then try again.';
+      if (error.status === 422) return 'This email cannot be registered. It may already be in use or confirmation is required.';
+      return fallback;
+    }
+
+    function clearStatus() {
+      els.statusBox.classList.add('hidden');
+      els.statusBox.textContent = '';
+    }
+
+    function setBusy(isBusy, text) {
+      els.primaryBtn.disabled = isBusy;
+      els.primaryBtn.textContent = isBusy ? text : buttonText();
+      els.primaryBtn.classList.toggle('opacity-60', isBusy);
+    }
+
+    function buttonText() {
+      if (method === 'phone' && otpSent) return 'Verify OTP';
+      if (mode === 'signup') return method === 'email' ? 'Create Account' : 'Send Signup OTP';
+      return method === 'email' ? 'Login with Email' : 'Send Login OTP';
+    }
+
+    function updateUI() {
+      clearStatus();
+      otpSent = method === 'phone' ? otpSent : false;
+
+      els.formTitle.textContent = mode === 'signup' ? 'Create your account' : 'Welcome back';
+      els.formSubtitle.textContent = mode === 'signup'
+        ? 'Sign up as a buyer, trader, or temporary seller.'
+        : 'Login to continue shopping or selling.';
+
+      els.loginModeBtn.className = `py-3 rounded-xl font-bold transition ${mode === 'login' ? 'bg-green-600 text-white' : 'text-gray-600'}`;
+      els.signupModeBtn.className = `py-3 rounded-xl font-bold transition ${mode === 'signup' ? 'bg-green-600 text-white' : 'text-gray-600'}`;
+      els.emailMethodBtn.className = `border rounded-xl py-3 font-bold flex items-center justify-center gap-2 ${method === 'email' ? 'border-green-600 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`;
+      els.phoneMethodBtn.className = `border rounded-xl py-3 font-bold flex items-center justify-center gap-2 ${method === 'phone' ? 'border-green-600 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`;
+
+      els.nameField.classList.toggle('hidden', mode !== 'signup');
+      els.roleField.classList.toggle('hidden', mode !== 'signup');
+      els.emailFields.classList.toggle('hidden', method !== 'email');
+      els.phoneFields.classList.toggle('hidden', method !== 'phone');
+      els.otpField.classList.toggle('hidden', method !== 'phone' || !otpSent);
+      els.resetPasswordBtn.classList.toggle('hidden', mode !== 'login' || method !== 'email');
+      els.primaryBtn.textContent = buttonText();
+    }
+
+    async function finishSession(defaultRole = 'buyer') {
+      const { data } = await client.auth.getUser();
+      const role = data?.user?.user_metadata?.role || defaultRole;
+      showStatus('Success. Redirecting...', 'success');
+      window.location.href = redirectForRole(role);
+    }
+
+    async function handleEmailAuth() {
+      const email = els.email.value.trim();
+      const password = els.password.value;
+      if (!email || !password) {
+        showStatus('Enter your email and password.', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showStatus('Password must be at least 6 characters.', 'error');
+        return;
+      }
+
+      if (mode === 'signup') {
+        const metadata = {
+          full_name: els.fullName.value.trim(),
+          role: selectedRole(),
+          phone: els.phone.value ? normalizePhone() : ''
+        };
+
+        setBusy(true, 'Creating account...');
+        let signupResult;
+        try {
+          signupResult = await client.auth.signUp({
+            email,
+            password,
+            options: { data: metadata }
+          });
+        } catch (error) {
+          setBusy(false);
+          showStatus(readableAuthError(error, 'Could not create the account. Check your internet connection and Supabase Auth email settings.'), 'error');
+          return;
+        }
+        setBusy(false);
+
+        const { data, error } = signupResult || {};
+        if (error) {
+          showStatus(readableAuthError(error, 'Could not create the account. The email may already be registered or email signup may be disabled in Supabase.'), 'error');
+          return;
+        }
+
+        if (!data || !data.user) {
+          showStatus('Could not create the account. Please check that Email signup is enabled in Supabase Authentication settings.', 'error');
+          return;
+        }
+
+        if (data.session) {
+          await finishSession(metadata.role);
+        } else {
+          showStatus('Account created. Check your email to confirm your address, then log in.', 'success');
+        }
+        return;
+      }
+
+      setBusy(true, 'Logging in...');
+      let loginResult;
+      try {
+        loginResult = await client.auth.signInWithPassword({ email, password });
+      } catch (error) {
+        setBusy(false);
+        showStatus(readableAuthError(error, 'Could not log in. Check your internet connection and try again.'), 'error');
+        return;
+      }
+      setBusy(false);
+
+      const { data, error } = loginResult || {};
+
+      if (error) {
+        showStatus(readableAuthError(error, 'Invalid email or password.'), 'error');
+        return;
+      }
+
+      const role = data.user?.user_metadata?.role || 'buyer';
+      window.location.href = redirectForRole(role);
+    }
+
+    async function sendPhoneOtp() {
+      const phone = normalizePhone();
+      if (phone.length < 10) {
+        showStatus('Enter a valid phone number.', 'error');
+        return false;
+      }
+
+      setBusy(true, 'Sending SMS...');
+      const response = await fetch(SEND_OTP_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+        },
+        body: JSON.stringify({
+          phone,
+          mode,
+          role: selectedRole(),
+          fullName: els.fullName.value.trim()
+        })
+      });
+      setBusy(false);
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        showStatus(result.error || 'Could not send SMS. Check Africa\'s Talking Edge Function secrets.', 'error');
+        return false;
+      }
+
+      otpSent = true;
+      updateUI();
+      startResendCooldown();
+      showStatus(`SMS sent to ${phone}. Enter the code to continue.`, 'success');
+      return true;
+    }
+
+    async function handlePhoneAuth() {
+      const phone = normalizePhone();
+      if (!otpSent) {
+        await sendPhoneOtp();
+        return;
+      }
+
+      const token = els.otpCode.value.trim();
+      if (token.length < 6) {
+        showStatus('Enter the 6-digit OTP.', 'error');
+        return;
+      }
+
+      setBusy(true, 'Verifying OTP...');
+      const response = await fetch(VERIFY_OTP_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+        },
+        body: JSON.stringify({ phone, otp: token })
+      });
+      setBusy(false);
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        showStatus(result.error || 'Invalid OTP. Please try again.', 'error');
+        return;
+      }
+
+      localStorage.setItem('ebuy_phone_user', JSON.stringify(result.user));
+      showStatus('Phone verified. Redirecting...', 'success');
+      window.location.href = redirectForRole(result.user?.role || selectedRole());
+    }
+
+    els.authForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      clearStatus();
+      if (method === 'email') await handleEmailAuth();
+      else await handlePhoneAuth();
+    });
+
+    els.loginModeBtn.addEventListener('click', () => {
+      mode = 'login';
+      otpSent = false;
+      updateUI();
+    });
+
+    els.signupModeBtn.addEventListener('click', () => {
+      mode = 'signup';
+      otpSent = false;
+      updateUI();
+    });
+
+    els.emailMethodBtn.addEventListener('click', () => {
+      method = 'email';
+      otpSent = false;
+      updateUI();
+    });
+
+    els.phoneMethodBtn.addEventListener('click', () => {
+      method = 'phone';
+      otpSent = false;
+      updateUI();
+    });
+
+    els.resendOtpBtn.addEventListener('click', async () => {
+      if (els.resendOtpBtn.disabled) return;
+      await sendPhoneOtp();
+    });
+
+    els.otpCode.addEventListener('input', () => {
+      els.otpCode.value = els.otpCode.value.replace(/\D/g, '').slice(0, 6);
+    });
+
+    els.resetPasswordBtn.addEventListener('click', async () => {
+      const email = els.email.value.trim();
+      if (!email) {
+        showStatus('Enter your email address first.', 'error');
+        return;
+      }
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + '/login.html'
+      });
+      showStatus(error ? error.message : 'Password reset email sent.', error ? 'error' : 'success');
+    });
+
+    els.togglePassword.addEventListener('click', () => {
+      els.password.type = els.password.type === 'password' ? 'text' : 'password';
+      els.togglePassword.innerHTML = els.password.type === 'password'
+        ? '<i class="fa-regular fa-eye"></i>'
+        : '<i class="fa-regular fa-eye-slash"></i>';
+    });
+
+    if (roleParam) {
+      const roleInput = document.querySelector(`input[name="role"][value="${roleParam}"]`);
+      if (roleInput) roleInput.checked = true;
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>

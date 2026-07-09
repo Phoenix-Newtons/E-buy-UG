@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mukisa Electronics - E-Buy Uganda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>console.warn = function() {};</script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen text-gray-800">
+  <nav class="bg-green-600 text-white py-4 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center gap-4">
+      <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+        <i class="fa-solid fa-store text-2xl md:text-3xl"></i>
+        <span class="text-xl md:text-2xl font-bold">E-Buy Uganda</span>
+      </a>
+      <a href="buyer-dashboard.html" class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 transition">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span class="hidden sm:inline">Browse</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-6">
+        <div class="w-24 h-24 rounded-3xl bg-green-100 text-green-700 flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-mobile-screen-button text-5xl"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-3xl md:text-4xl font-black">Mukisa Electronics</h1>
+            <span class="bg-green-100 text-green-700 text-sm px-4 py-1 rounded-full font-bold">
+              <i class="fa-solid fa-circle-check mr-1"></i> Verified Trader
+            </span>
+          </div>
+          <p class="mt-2 text-gray-600 flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-green-600"></i>
+            Kampala - Kisaasi
+          </p>
+          <p class="mt-3 text-gray-500 max-w-2xl">Phones, accessories, chargers, and original electronics with delivery around Kampala.</p>
+        </div>
+        <div class="grid grid-cols-3 lg:grid-cols-1 gap-2 lg:w-44">
+          <div class="bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3">
+            <p class="text-xs text-gray-400">Listings</p>
+            <p id="listingCount" class="font-black text-lg">0</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3">
+            <p class="text-xs text-gray-400">Rating</p>
+            <p class="font-black text-lg">4.8</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3">
+            <p class="text-xs text-gray-400">Response</p>
+            <p class="font-black text-lg">Fast</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a href="https://wa.me/256700123456?text=Hello%2C%20I%20am%20viewing%20your%20E-Buy%20shop."
+           target="_blank"
+           rel="noopener"
+           class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp"></i>
+          Chat on WhatsApp
+        </a>
+        <a href="buyer-messages.html" class="border border-gray-200 hover:bg-gray-50 text-gray-700 font-bold px-6 py-3 rounded-2xl flex items-center justify-center gap-2 transition">
+          <i class="fa-regular fa-message"></i>
+          Message in E-Buy
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 mb-6 grid grid-cols-1 md:grid-cols-[1fr_180px_180px] gap-3">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        <input id="shopSearch" type="search" placeholder="Search this shop"
+               class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500">
+      </div>
+      <select id="categoryFilter" class="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500">
+        <option value="all">All categories</option>
+        <option value="Phones">Phones</option>
+        <option value="Accessories">Accessories</option>
+        <option value="Power">Power</option>
+      </select>
+      <select id="sortSelect" class="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500">
+        <option value="latest">Latest</option>
+        <option value="low-high">Price low to high</option>
+        <option value="high-low">Price high to low</option>
+      </select>
+    </div>
+
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl md:text-2xl font-black">Shop Listings</h2>
+      <p id="resultsCount" class="text-sm text-gray-500">0 items</p>
+    </div>
+
+    <div id="shopProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-gray-100 p-12 text-center">
+      <i class="fa-solid fa-box-open text-6xl text-gray-200"></i>
+      <h3 class="mt-4 text-xl font-bold">No products found</h3>
+      <p class="mt-2 text-gray-500">Try another search or category.</p>
+    </div>
+  </main>
+
+  <script>
+    const shopProducts = [
+      { title: 'iPhone 13 - 128GB', price: 1200000, category: 'Phones', condition: 'Used - Like New', delivery: 'Delivery', icon: 'fa-mobile-screen-button' },
+      { title: 'Samsung Galaxy A54', price: 850000, category: 'Phones', condition: 'Used - Good', delivery: 'Both', icon: 'fa-mobile-screen-button' },
+      { title: 'Wireless Earbuds', price: 85000, category: 'Accessories', condition: 'Brand New', delivery: 'Delivery', icon: 'fa-headphones' },
+      { title: 'Power Bank 20,000mAh', price: 95000, category: 'Power', condition: 'Brand New', delivery: 'Pickup', icon: 'fa-battery-full' },
+      { title: 'iPhone Fast Charger', price: 25000, category: 'Accessories', condition: 'Brand New', delivery: 'Delivery', icon: 'fa-plug' },
+      { title: 'Bluetooth Speaker', price: 140000, category: 'Accessories', condition: 'Brand New', delivery: 'Both', icon: 'fa-volume-high' }
+    ];
+
+    function formatPrice(value) {
+      return `UGX ${Number(value || 0).toLocaleString()}`;
+    }
+
+    function filteredProducts() {
+      const search = document.getElementById('shopSearch').value.toLowerCase().trim();
+      const category = document.getElementById('categoryFilter').value;
+      const sort = document.getElementById('sortSelect').value;
+      let products = shopProducts.filter(product => {
+        const categoryMatch = category === 'all' || product.category === category;
+        const textMatch = !search || [product.title, product.category, product.condition].join(' ').toLowerCase().includes(search);
+        return categoryMatch && textMatch;
+      });
+
+      if (sort === 'low-high') products = products.sort((a, b) => a.price - b.price);
+      if (sort === 'high-low') products = products.sort((a, b) => b.price - a.price);
+      return products;
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('shopProducts');
+      const empty = document.getElementById('emptyState');
+      const products = filteredProducts();
+      document.getElementById('listingCount').textContent = shopProducts.length;
+      document.getElementById('resultsCount').textContent = `${products.length} items`;
+      container.innerHTML = '';
+      empty.classList.toggle('hidden', products.length > 0);
+
+      products.forEach(product => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-lg transition';
+        card.innerHTML = `
+          <div class="aspect-square bg-gray-100 text-green-600 flex items-center justify-center border-b border-gray-100">
+            <i class="fa-solid ${product.icon} text-6xl"></i>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold px-2 py-1 rounded-full bg-green-100 text-green-700">${product.category}</span>
+              <span class="text-[11px] font-bold px-2 py-1 rounded-full bg-gray-100 text-gray-600">${product.delivery}</span>
+            </div>
+            <h3 class="font-black text-lg line-clamp-1">${product.title}</h3>
+            <p class="mt-1 text-sm text-gray-500">${product.condition}</p>
+            <p class="mt-3 text-2xl font-black text-green-600">${formatPrice(product.price)}</p>
+            <div class="mt-4 grid grid-cols-[1fr_48px] gap-2">
+              <a href="buyer-messages.html" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition">
+                <i class="fa-regular fa-message"></i>
+                Message
+              </a>
+              <a href="https://wa.me/256700123456?text=${encodeURIComponent(`Hello, I am interested in ${product.title} from Mukisa Electronics.`)}" target="_blank" rel="noopener" class="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl flex items-center justify-center transition">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('shopSearch').addEventListener('input', renderProducts);
+    document.getElementById('categoryFilter').addEventListener('change', renderProducts);
+    document.getElementById('sortSelect').addEventListener('change', renderProducts);
+    renderProducts();
+  </script>
+</body>
+</html>

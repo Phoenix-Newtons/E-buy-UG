@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Messages - E-Buy Uganda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>console.warn = function() {};</script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen text-gray-800">
+
+  <nav class="bg-green-600 text-white py-4 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center gap-4">
+      <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+        <i class="fa-solid fa-store text-2xl md:text-3xl"></i>
+        <span class="text-xl md:text-2xl font-bold">E-Buy Uganda</span>
+      </a>
+      <a href="buyer-dashboard.html" class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 transition">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span class="hidden sm:inline">Dashboard</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold">My Messages</h1>
+        <p class="text-gray-500 mt-1">Chat with sellers, track offers, and continue on WhatsApp when needed.</p>
+      </div>
+      <div class="flex gap-2 text-sm">
+        <span id="conversationTotal" class="bg-white border border-gray-200 px-3 py-2 rounded-xl font-semibold">0 conversations</span>
+        <span id="unreadTotal" class="bg-green-100 text-green-700 px-3 py-2 rounded-xl font-semibold">0 unread</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-5">
+      <aside class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-gray-100 space-y-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input id="conversationSearch" type="search" placeholder="Search sellers or products"
+                   class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500">
+          </div>
+          <select id="statusFilter" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500">
+            <option value="all">All conversations</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div id="conversationList" class="max-h-[68vh] overflow-y-auto"></div>
+      </aside>
+
+      <section id="emptyState" class="hidden bg-white rounded-2xl border border-gray-100 shadow-sm min-h-[620px] items-center justify-center text-center p-8">
+        <div>
+          <i class="fa-regular fa-comments text-6xl text-gray-200"></i>
+          <h2 class="mt-4 text-xl font-bold">No chat selected</h2>
+          <p class="mt-2 text-gray-500">Choose a conversation to read and reply.</p>
+        </div>
+      </section>
+
+      <section id="chatPanel" class="bg-white rounded-2xl border border-gray-100 shadow-sm min-h-[620px] flex flex-col overflow-hidden">
+        <div class="p-4 md:p-5 border-b border-gray-100 flex items-center gap-4">
+          <div id="chatAvatar" class="w-12 h-12 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center font-black">EU</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="chatContactName" class="font-bold text-lg truncate">Seller</h2>
+              <span id="statusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-700">active</span>
+            </div>
+            <p id="chatProduct" class="text-sm text-green-700 truncate">Product</p>
+            <p id="chatSubline" class="text-xs text-gray-400">Seller</p>
+          </div>
+          <a id="whatsappLink" href="#" target="_blank" rel="noopener"
+             class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"
+             title="Continue on WhatsApp">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+          </a>
+          <button id="closeConversation" class="w-11 h-11 rounded-xl border border-gray-200 text-gray-500 hover:bg-gray-50 transition" title="Close or reopen conversation">
+            <i class="fa-solid fa-check"></i>
+          </button>
+        </div>
+
+        <div id="messagesWindow" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 bg-gray-50"></div>
+
+        <div class="border-t border-gray-100 bg-white p-4">
+          <div class="flex gap-2 overflow-x-auto pb-3">
+            <button data-quick-reply="Is this still available?" class="shrink-0 px-3 py-2 rounded-full bg-gray-100 text-sm font-semibold text-gray-600 hover:bg-green-50 hover:text-green-700">Availability?</button>
+            <button data-quick-reply="Can you reduce the price?" class="shrink-0 px-3 py-2 rounded-full bg-gray-100 text-sm font-semibold text-gray-600 hover:bg-green-50 hover:text-green-700">Negotiate</button>
+            <button data-quick-reply="Can you deliver to my location?" class="shrink-0 px-3 py-2 rounded-full bg-gray-100 text-sm font-semibold text-gray-600 hover:bg-green-50 hover:text-green-700">Delivery?</button>
+          </div>
+          <div class="flex gap-3">
+            <input id="messageInput" type="text" placeholder="Type your message"
+                   class="flex-1 px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:border-green-500">
+            <button id="sendButton" class="bg-green-600 hover:bg-green-700 text-white px-5 rounded-2xl font-bold transition">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="ebuy-messaging.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => window.EBuyMessages.init('buyer'));
+  </script>
+</body>
+</html>

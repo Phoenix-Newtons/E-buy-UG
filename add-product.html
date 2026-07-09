@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Product - E-Buy Uganda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    // Suppress Tailwind CDN warning
+    console.warn = function() {};
+  </script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-green-600 text-white py-4 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-store text-3xl"></i>
+        <h1 class="text-2xl font-bold">E-Buy Uganda</h1>
+      </div>
+      <a href="trader-dashboard.html" class="hover:underline">← Back to Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="max-w-3xl mx-auto py-12 px-4">
+    <div class="bg-white rounded-3xl shadow-xl p-8">
+      
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800">Add New Product</h2>
+          <p class="text-gray-600">Fill in the details to list your item</p>
+        </div>
+        <span class="bg-amber-100 text-amber-700 text-sm px-4 py-2 rounded-2xl font-medium">Temporary Seller - Pay After Sale</span>
+      </div>
+
+      <!-- FIXED FORM TAG -->
+      <form id="addProductForm" class="space-y-8">
+        
+        <!-- Product Images -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Product Images <span class="text-red-500">*</span></label>
+          <div class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:border-green-500 transition">
+            <i class="fa-solid fa-cloud-arrow-up text-4xl text-gray-400 mb-3"></i>
+            <p class="text-gray-600 mb-2">Click to upload images (max 5)</p>
+            <p class="text-xs text-gray-400 mb-4">Use clear photos. First image becomes the cover.</p>
+            <input type="file" id="images" multiple accept="image/*" required
+                   class="block w-full text-sm text-gray-500 mx-auto
+                          file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 
+                          file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 
+                          hover:file:bg-green-100 cursor-pointer">
+          </div>
+          <div id="imagePreviewGrid" class="hidden grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4"></div>
+        </div>
+
+        <!-- Title -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Product Title</label>
+          <input type="text" id="title" required minlength="5"
+                 class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500" 
+                 placeholder="e.g. Samsung Galaxy A54 - Excellent Condition">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+            <select id="category" required class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500 bg-white">
+              <option value="">Choose category</option>
+              <option value="Phones">Phones & Tablets</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Vehicles">Vehicles</option>
+              <option value="Furniture">Home & Furniture</option>
+              <option value="Agriculture">Agriculture</option>
+              <option value="Services">Jobs & Services</option>
+              <option value="RealEstate">Real Estate</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Condition</label>
+            <select id="condition" required class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500 bg-white">
+              <option value="">Choose condition</option>
+              <option value="New">Brand New</option>
+              <option value="Used - Like New">Used - Like New</option>
+              <option value="Used - Good">Used - Good</option>
+              <option value="Used - Fair">Used - Fair</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Price (UGX)</label>
+          <input type="number" id="price" required min="1000" step="1000"
+                 class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500" 
+                 placeholder="850000">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Price Type</label>
+          <select id="priceType" class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500 bg-white">
+            <option value="Negotiable">Negotiable</option>
+            <option value="Fixed">Fixed price</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+          <textarea id="description" rows="5" required
+                    class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500"
+                    placeholder="Write a clear description including condition, features, etc..."></textarea>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+          <input type="text" id="location" required 
+                 class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500" 
+                 placeholder="e.g. Kampala - Kisaasi, Gulu Town">
+        </div>
+
+        <!-- WhatsApp -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">WhatsApp Number</label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="tel" value="+256" disabled class="w-28 px-5 py-4 border border-gray-300 rounded-2xl bg-gray-100 text-gray-600">
+            <input type="tel" id="whatsapp" required 
+                   class="flex-1 px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500" 
+                   placeholder="700 123 456">
+          </div>
+        </div>
+
+        <!-- Delivery Mode -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-3">Mode of Delivery</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex items-center gap-3 border border-gray-200 rounded-2xl p-4 cursor-pointer hover:border-green-500">
+              <input type="radio" name="delivery" value="Pickup" class="accent-green-600">
+              <span>Pickup</span>
+            </label>
+            <label class="flex items-center gap-3 border border-gray-200 rounded-2xl p-4 cursor-pointer hover:border-green-500">
+              <input type="radio" name="delivery" value="Delivery" class="accent-green-600" checked>
+              <span>Delivery</span>
+            </label>
+            <label class="flex items-center gap-3 border border-gray-200 rounded-2xl p-4 cursor-pointer hover:border-green-500">
+              <input type="radio" name="delivery" value="Both" class="accent-green-600">
+              <span>Both</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm">
+          <p class="font-semibold text-amber-800">For Temporary Sellers:</p>
+          <p class="text-amber-700">This listing is <strong>free</strong>. You only pay the service fee after the item is successfully sold and payment verified via MTN or Airtel.</p>
+        </div>
+
+        <div id="formStatus" class="hidden rounded-2xl border px-5 py-4 text-sm"></div>
+
+        <button type="submit" id="submitBtn"
+                class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-5 rounded-3xl text-lg transition">
+          <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Publish Listing Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // 1. Acode-proof initialization
+    if (!window.mySupabase) {
+      window.mySupabase = supabase.createClient(
+        'https://nzsbvtepxuqheebdwtei.supabase.co', 
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im56c2J2dGVweHVxaGVlYmR3dGVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExMjc2NzgsImV4cCI6MjA5NjcwMzY3OH0.WZ5_6yX_pmHpO4DU4rtQpKgFXCSZrhVSi6CzaEYTWus'
+      );
+    }
+
+    const fileInput = document.getElementById('images');
+    const imagePreviewGrid = document.getElementById('imagePreviewGrid');
+    const formStatus = document.getElementById('formStatus');
+
+    function setStatus(message, type = 'info') {
+      const color = type === 'error'
+        ? 'bg-red-50 border-red-200 text-red-700'
+        : type === 'success'
+          ? 'bg-green-50 border-green-200 text-green-700'
+          : 'bg-blue-50 border-blue-200 text-blue-700';
+      formStatus.className = `rounded-2xl border px-5 py-4 text-sm ${color}`;
+      formStatus.textContent = message;
+      formStatus.classList.remove('hidden');
+    }
+
+    function resetSubmitButton() {
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-2"></i> Publish Listing Now';
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-60');
+    }
+
+    function setSubmitBusy(message) {
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> ${message}`;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-60');
+    }
+
+    function renderImagePreviews() {
+      const files = Array.from(fileInput.files || []);
+      imagePreviewGrid.innerHTML = '';
+      imagePreviewGrid.classList.toggle('hidden', files.length === 0);
+
+      files.slice(0, 5).forEach((file, index) => {
+        const card = document.createElement('div');
+        card.className = 'relative aspect-square rounded-2xl overflow-hidden bg-gray-100 border border-gray-200';
+        card.innerHTML = `
+          <img src="${URL.createObjectURL(file)}" alt="Product image ${index + 1}" class="w-full h-full object-cover">
+          ${index === 0 ? '<span class="absolute left-2 top-2 bg-green-600 text-white text-[10px] font-bold px-2 py-1 rounded-full">Cover</span>' : ''}
+        `;
+        imagePreviewGrid.appendChild(card);
+      });
+
+      if (files.length > 5) {
+        setStatus('Only the first 5 images will be uploaded.', 'error');
+      }
+    }
+
+    fileInput.addEventListener('change', renderImagePreviews);
+
+    document.getElementById('addProductForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      setSubmitBusy('Checking account...');
+
+      // 2. Check for logged-in user
+      const { data: { user }, error: authError } = await window.mySupabase.auth.getUser();
+      
+      if (authError || !user) {
+        setStatus('Please log in to add a product.', 'error');
+        resetSubmitButton();
+        return;
+      }
+
+      // 3. Handle Images
+      const files = fileInput.files;
+
+      if (files.length === 0) {
+        setStatus('Please select at least one image.', 'error');
+        resetSubmitButton();
+        return;
+      }
+
+      if (files.length > 5) {
+        setStatus('You can only upload a maximum of 5 images.', 'error');
+        resetSubmitButton();
+        return;
+      }
+
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) {
+          setStatus('All selected files must be images.', 'error');
+          resetSubmitButton();
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          setStatus('Each image must be smaller than 5MB.', 'error');
+          resetSubmitButton();
+          return;
+        }
+      }
+
+      let uploadedImageUrls = [];
+      setSubmitBusy('Uploading images...');
+
+      // Loop through and upload each file to Supabase Storage
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const fileName = `products/${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
+
+        const { data: uploadData, error: uploadError } = await window.mySupabase.storage
+          .from('product-images')
+          .upload(fileName, file);
+
+        if (uploadError) {
+          setStatus("Image upload failed: " + uploadError.message, 'error');
+          resetSubmitButton();
+          return;
+        }
+
+        // Get the public URL for the uploaded image
+        const { data: urlData } = window.mySupabase.storage
+          .from('product-images')
+          .getPublicUrl(uploadData.path);
+        
+        uploadedImageUrls.push(urlData.publicUrl);
+      }
+
+      setSubmitBusy('Saving listing...');
+
+      // 4. Collect all form data
+      // Added whatsapp and delivery logic to match your HTML
+      const deliveryMode = document.querySelector('input[name="delivery"]:checked').value;
+      
+      const productData = {
+        title: document.getElementById('title').value,
+        price: parseFloat(document.getElementById('price').value),
+        category: document.getElementById('category').value,
+        condition: document.getElementById('condition').value,
+        price_type: document.getElementById('priceType').value,
+        description: document.getElementById('description').value,
+        location: document.getElementById('location').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        delivery_mode: deliveryMode,
+        image_url: JSON.stringify(uploadedImageUrls), // Saves array of URLs as text
+        user_id: user.id
+      };
+
+      // 5. Save to database
+      const { data, error } = await window.mySupabase
+        .from('products')
+        .insert([productData]);
+
+      if (error) {
+        setStatus("Database error: " + error.message, 'error');
+        resetSubmitButton();
+      } else {
+        setStatus('Product listed successfully. Redirecting to dashboard...', 'success');
+        window.location.href = 'trader-dashboard.html'; 
+      }
+    });
+  </script>
+</body>
+</html>

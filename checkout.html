@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - E-Buy Uganda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    // Suppress Tailwind CDN warning
+    console.warn = function() {};
+  </script>
+</head>
+  <nav class="bg-green-600 dark:bg-gray-900 text-white py-4 sticky top-0 z-50 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <i class="fa-solid fa-store text-3xl"></i>
+      <h1 class="text-2xl font-bold">E-Buy Uganda</h1>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button onclick="toggleDarkMode()" 
+            class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/20 transition">
+      <i id="themeIcon" class="fa-solid fa-moon text-xl"></i>
+    </button>
+  </div>
+</nav>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-green-600 text-white py-4 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-store text-3xl"></i>
+        <h1 class="text-2xl font-bold">E-Buy Uganda</h1>
+      </div>
+      <a href="product-detail.html" class="hover:underline">← Back to Product</a>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto py-12 px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+      <!-- Order Summary -->
+      <div class="lg:col-span-3 bg-white rounded-3xl shadow p-8">
+        <h2 class="text-2xl font-bold mb-6">Order Summary</h2>
+        
+        <div class="flex gap-6 border-b pb-6">
+          <div class="w-28 h-28 bg-gray-100 rounded-2xl flex items-center justify-center text-6xl">📱</div>
+          <div class="flex-1">
+            <h3 class="font-semibold text-xl">iPhone 13 - 128GB (Excellent Condition)</h3>
+            <p class="text-gray-600 mt-1">Seller: Mukisa Electronics</p>
+            <p class="text-green-600 font-bold text-2xl mt-4">UGX 1,200,000</p>
+            <p class="text-sm text-gray-500">Kampala - Kisaasi</p>
+          </div>
+        </div>
+
+        <div class="mt-8 space-y-4">
+          <div class="flex justify-between text-lg">
+            <span class="text-gray-600">Subtotal</span>
+            <span class="font-semibold">UGX 1,200,000</span>
+          </div>
+          <div class="flex justify-between text-lg">
+            <span class="text-gray-600">Delivery Fee</span>
+            <span class="font-semibold">UGX 15,000</span>
+          </div>
+          <hr>
+          <div class="flex justify-between text-xl font-bold">
+            <span>Total</span>
+            <span class="text-green-600">UGX 1,215,000</span>
+          </div>
+        </div>
+
+        <div class="mt-8 bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm">
+          <p class="font-medium text-amber-800">Payment will be made directly to the seller via Mobile Money.</p>
+          <p class="text-amber-700 mt-1">E-Buy only charges traders a small service fee (Temporary sellers pay only after sale).</p>
+        </div>
+      </div>
+
+      <!-- Payment Section -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-3xl shadow p-8 sticky top-8">
+          <h2 class="text-2xl font-bold mb-6">Secure Payment</h2>
+
+          <div class="space-y-6">
+            
+            <!-- Mobile Money Options -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-3">Choose Payment Method</label>
+              <div class="grid grid-cols-2 gap-4">
+                <label onclick="selectProvider('MTN')" id="mtnOption"
+                       class="border-2 border-green-500 bg-green-50 rounded-2xl p-5 cursor-pointer flex flex-col items-center">
+                  <span class="text-3xl">🟡</span>
+                  <span class="font-semibold mt-2">MTN Mobile Money</span>
+                </label>
+                <label onclick="selectProvider('Airtel')" id="airtelOption"
+                       class="border border-gray-300 hover:border-green-400 rounded-2xl p-5 cursor-pointer flex flex-col items-center">
+                  <span class="text-3xl">🔴</span>
+                  <span class="font-semibold mt-2">Airtel Money</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Mobile Money Number</label>
+              <div class="flex gap-3">
+                <select id="providerCode" class="px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500">
+                  <option value="MTN">MTN (+256)</option>
+                  <option value="Airtel">Airtel (+256)</option>
+                </select>
+                <input type="tel" id="phoneNumber" value="700123456" required
+                       class="flex-1 px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-green-500">
+              </div>
+            </div>
+
+            <!-- 2FA Notice -->
+            <div class="bg-green-50 border border-green-200 rounded-2xl p-5 text-sm">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-shield-halved text-green-600 mt-1"></i>
+                <div>
+                  <p class="font-semibold">2-Factor Verification</p>
+                  <p class="text-green-700">You will receive an SMS code to confirm this payment.</p>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="processPayment()" 
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-5 rounded-3xl text-lg transition">
+              Pay UGX 1,215,000 Securely
+            </button>
+
+            <p class="text-center text-xs text-gray-400 mt-4">
+              Secured by E-Buy Uganda • MTN & Airtel Uganda
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedProvider = "MTN";
+
+    function selectProvider(provider) {
+      selectedProvider = provider;
+      const mtn = document.getElementById('mtnOption');
+      const airtel = document.getElementById('airtelOption');
+      
+      if (provider === "MTN") {
+        mtn.classList.add('border-green-500', 'bg-green-50');
+        airtel.classList.remove('border-green-500', 'bg-green-50');
+      } else {
+        airtel.classList.add('border-green-500', 'bg-green-50');
+        mtn.classList.remove('border-green-500', 'bg-green-50');
+      }
+    }
+
+    function processPayment() {
+      const phone = document.getElementById('phoneNumber').value;
+      const amount = "1,215,000";
+      
+      if (!phone) {
+        alert("Please enter your mobile money number.");
+        return;
+      }
+
+      const confirmMsg = `✅ Payment Initiated!\n\n` +
+                        `Amount: UGX ${amount}\n` +
+                        `Provider: ${selectedProvider}\n` +
+                        `Number: +256 ${phone}\n\n` +
+                        `You will receive an SMS for 2-Factor confirmation.\n\n` +
+                        `After payment, the seller will be notified.`;
+
+      alert(confirmMsg);
+
+      setTimeout(() => {
+        alert("🎉 Payment Successful!\n\nThank you for shopping on E-Buy Uganda.\nThe seller has been notified via WhatsApp.");
+        window.location.href = 'my-orders.html';
+      }, 1800);
+    }
+
+    // Default selection
+    window.onload = () => selectProvider('MTN');
+  </script>
+</body>
+</html>
